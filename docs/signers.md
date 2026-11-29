@@ -2,7 +2,15 @@
 
 A council member's treasury key lives on a **stateless signer** (in the app: *signer*; in Italian: *dispositivo di firma*): a small offline device that holds the key only while it is switched on, loads it from a SeedQR card or words, and talks to the phone only through QR codes. The phone never holds the key.
 
-btc-dao is not tied to one device, but it keeps to **three signer options**: SeedSigner, Krux on a Yahboom K210 module, and an old Android phone with MetroVault (staging only). This page says what a signer must do, which devices have been tested, and the steps on each. **Only tested devices are recommended**; a device that meets the requirements on paper is "planned" until it has passed the tests below on a testnet4 DAO.
+btc-dao is not tied to one device, but it keeps to **three signer options**, one for each step from beginner to competent:
+
+| Step | Option | What you do | Where it fits |
+| --- | --- | --- | --- |
+| 1. **Configure** (beginner) | An old Android phone with **MetroVault** | Reset a phone you already have, install the app from a microSD card, lock it down ([workshop](workshop/phone-signer.md)) | Testnet staging: learn to sign remotely on your own device, nothing to buy |
+| 2. **Buy** | **Krux** on a Yahboom K210 module (about €49) | Buy a ready-made board in its case, flash Krux, set Testnet and Multisig | A stateless signer: testnet and mainnet |
+| 3. **Build** (competent) | **SeedSigner** | Assemble it from parts (Raspberry Pi Zero, camera, screen), verify and flash the image | A stateless signer from generic parts, no single vendor: testnet and mainnet |
+
+Each step asks a little more skill and gives a stronger device; only steps 2 and 3 hold mainnet keys beyond the phone-signer limits. The steps are for a council member's **own** device: in ALPHA DAO the organiser brings one shared SeedSigner, so nobody needs to build before they start. This page says what a signer must do, which devices have been tested, and the steps on each. **Only tested devices are recommended**; a device that meets the requirements on paper is "planned" until it has passed the tests below on a testnet4 DAO.
 
 **Two devices, always.** Signing uses the phone with the DAO app and a separate signer, even on testnet and even for practice: never sign without an air gap. Practice teaches the habit that later guards real money.
 

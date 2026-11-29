@@ -219,7 +219,7 @@ Generic wording and a signer guide ([`docs/signers.md`](docs/signers.md)): the a
 - [x] Programme DAO renamed SIGNER DAO (was SEEDSIGNER DAO)
 - [ ] **Krux test board:** one Yahboom K210 vision module (about €49), Krux flashed, Testnet and Multisig set, settings in flash (`docs/signers.md` §3)
 - [ ] **Krux test, after the ALPHA DAO workshop,** on a testnet4 DAO: key export scanned at sign-up, wallet descriptor loaded, a round signed with one SeedSigner and one Krux on the same council, the descriptor's change check confirmed on the Krux; results recorded in `docs/signers.md` like `docs/seedsigner.md`
-- [x] **Three signer options only:** SeedSigner, Krux (Yahboom K210), old phone with MetroVault (staging). Jade dropped from the plan (29 Nov 2026)
+- [x] **Three signer options only, beginner to competent:** configure (old phone with MetroVault, staging), buy (Krux on Yahboom K210), build (SeedSigner). Jade dropped from the plan (29 Nov 2026)
 - [ ] **SIGNER DAO, test bench** (after ALPHA DAO): a testnet4 DAO with a mixed council, each member on their own device and signing remotely; every device run through the signer test; then the switch to programme DAO (grants draft)
 - [x] **Phone signer, Cypher Box:** testnet4 switch requested; answered no (mainnet only by design, 29 Nov 2026). Dropped
 - [ ] **Phone signer, MetroVault:** stateless multisig key requested upstream (seed from SeedQR at signing time, fingerprint-only key record, descriptor saved; raised by the project lead, 29 Nov 2026). If accepted, offer the change as a pull request there, not a fork; a testnet-only fork only as a fallback
