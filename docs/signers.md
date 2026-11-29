@@ -2,7 +2,7 @@
 
 A council member's treasury key lives on a **stateless signer** (in the app: *signer*; in Italian: *dispositivo di firma*): a small offline device that holds the key only while it is switched on, loads it from a SeedQR card or words, and talks to the phone only through QR codes. The phone never holds the key.
 
-btc-dao is not tied to one device. This page says what a signer must do, which devices have been tested, and the steps on each. **Only tested devices are recommended**; a device that meets the requirements on paper is "planned" until it has passed the tests below on a testnet4 DAO.
+btc-dao is not tied to one device, but it keeps to **three signer options**: SeedSigner, Krux on a Yahboom K210 module, and an old Android phone with MetroVault (staging only). This page says what a signer must do, which devices have been tested, and the steps on each. **Only tested devices are recommended**; a device that meets the requirements on paper is "planned" until it has passed the tests below on a testnet4 DAO.
 
 **Two devices, always.** Signing uses the phone with the DAO app and a separate signer, even on testnet and even for practice: never sign without an air gap. Practice teaches the habit that later guards real money.
 
@@ -27,12 +27,11 @@ Device names are used here only to say which device a step is for. The project's
 | --- | --- | --- | --- |
 | **SeedSigner** | 0.8.6 | **Tested** (9–10 November 2026: sign-up, founding, signing, council change on testnet4 DAOs) | Formats recorded in [seedsigner.md](seedsigner.md). Starts on Mainnet unless settings are saved. |
 | **Krux** on a Yahboom K210 module | current release | **Planned:** test after the ALPHA DAO workshop (`NEXT-RELEASE.md` M) | Its documentation lists multisig key export, wallet descriptor loading, animated PSBT signing and SeedQR (standard and compact), and a Testnet setting. Testnet4 expected to work (an offline signer only needs testnet key format and addresses, the same on testnet3 and testnet4); to be confirmed. Board choice in section 3. |
-| **Blockstream Jade** (Core or Plus) | current release | **Planned** | Off the shelf, no assembly. Stateless QR mode from a SeedQR (standard and compact), multisig registration with change checks, quick seed switching (one device, several keys). Has USB and Bluetooth hardware, unused in QR mode. Its firmware is written separately (C), which makes it the independent signer in a mixed council. |
 | **Old Android phone** with MetroVault | 4.x, code reviewed 29 November 2026 | **Candidate, staging only; testnet4 only for now.** Meets R2 to R8 on paper; R1 only for single-sig: a multisig key must be saved on the phone (upstream request raised for a stateless multisig key) | See section 6. Cypher Box, reviewed 27 November, is dropped: mainnet only by design, no testnet planned (developer's reply, 29 November 2026). |
 
 Other devices can be added the same way: check R1–R8 on a testnet4 DAO, record the formats as for SeedSigner, then list it as tested.
 
-**Different code, not only different devices.** As far as is known, SeedSigner and Krux both build on the same Python Bitcoin library (embit), so a bug there could reach both; Jade's firmware is separate. A council meant to be independent mixes code lines (for example SeedSigner or Krux plus Jade), not only brands.
+**Different code, not only different devices.** As far as is known, SeedSigner and Krux both build on the same Python Bitcoin library (embit), so a bug there could reach both; MetroVault's library (vaultovich, from ACINQ's bitcoin-kmp) is separate. Mixing code lines, not only brands, is stronger; among the three options only the phone is a separate code line, and it is staging only, so on mainnet a council mixes SeedSigner and Krux for the hardware, knowing they share embit.
 
 **A mixed council** (different devices for different keys) is stronger than one brand for every key: a fault or a supply problem in one device's firmware cannot stop or compromise the treasury alone. Once a second device is tested, mixing is encouraged. A workshop still runs on one device type, for simplicity.
 
@@ -94,7 +93,7 @@ An old Android phone, set up offline from its first boot and used for nothing el
 **Candidate app: MetroVault** (github.com/gorunjinian/MetroVault, GPL v3, on F-Droid; code reviewed 29 November 2026, not yet run):
 
 - **Offline by design:** no internet permission (camera and biometrics only), and a network policy that trusts no certificate, so a connection would fail even if the permission were added. Release builds log nothing.
-- **Bitcoin code:** its own library, vaultovich, a fork of ACINQ's bitcoin-kmp (the Phoenix wallet's library), signing through libsecp256k1. A separate code line from embit (SeedSigner, Krux) and from Jade.
+- **Bitcoin code:** its own library, vaultovich, a fork of ACINQ's bitcoin-kmp (the Phoenix wallet's library), signing through libsecp256k1. A separate code line from embit (SeedSigner, Krux).
 - **Multisig:** reads `wsh(sortedmulti(…))` descriptors and `m/48'/1'/0'/2'` tpub keys; refuses to sign before the wallet is registered; rebuilds every output that claims to be change from the registered descriptor and refuses on a mismatch. Testnet4, animated QR (BC-UR and BBQr), SeedQR import.
 - **Builds:** reproducible on F-Droid (APK matches the published source). About 380 tests in the app, about 250 in the library.
 - **Against:** a multisig key is stored on the phone, encrypted behind the app password: its stateless (memory-only) mode is single-sig only, so the card stops being the key once imported. One developer, frequent releases. PSBTs enter by camera only (good: no paste or file path). Formats with the btc-dao app still to be confirmed by hand.
